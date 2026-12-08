@@ -1,0 +1,59 @@
+// Cloudflare Worker configuration for mcp-gsc.
+//
+// Copy this file to `wrangler.jsonc` (gitignored) and fill in your own
+// values before deploying. This starter explicitly uses read-only OAuth;
+// existing installations without GSC_ACCESS_MODE retain the readwrite fallback.
+// See SETUP.md for the full walkthrough.
+{
+  "name": "mcp-gsc",
+  "main": "src/entrypoint.ts",
+  "compatibility_date": "2026-05-19",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "secrets": {
+    "required": ["GOOGLE_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY"]
+  },
+  "vars": {
+    "GSC_ACCESS_MODE": "readonly"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "YOUR_OAUTH_KV_ID"
+    },
+    {
+      "binding": "USER_KV",
+      "id": "YOUR_USER_KV_ID"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MCP_OBJECT",
+        "class_name": "GscMcpAgent"
+      },
+      {
+        "name": "PENDING_AUTH_STATE",
+        "class_name": "PendingAuthState"
+      },
+      {
+        "name": "TOOL_RATE_LIMITER",
+        "class_name": "ToolRateLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["GscMcpAgent"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["PendingAuthState"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["ToolRateLimiter"]
+    }
+  ]
+}
