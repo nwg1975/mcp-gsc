@@ -19,11 +19,11 @@
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
-      "id": "YOUR_OAUTH_KV_ID"
+      "id": "a974acc50eb0441ba5f3db781767dd94"
     },
     {
       "binding": "USER_KV",
-      "id": "YOUR_USER_KV_ID"
+      "id": "b2d82256160943a89e6b70753b462035"
     }
   ],
   "durable_objects": {
